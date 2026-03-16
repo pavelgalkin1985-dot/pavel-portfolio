@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Павел Галкин | AI Архитектор & Автор курсов</title>
+    
+    <!-- SEO & GitHub Pages Meta Tags -->
+    <meta name="description" content="Создаю AI-миры и учу этому других. Интенсивы, курсы и лаборатория ИИ-экспериментов.">
+    <meta property="og:title" content="Павел Галкин | AI Архитектор">
+    <meta property="og:description" content="Лаборатория AI-экспериментов, интенсивы и курсы.">
+    <meta property="og:image" content="./generated_image_98e90ebc-119e-448a-87f7-f02424e49107.jpg">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚗️</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Pixar Style: Friendly, rounded) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        pixar: {
+                            blue: '#0094FF',
+                            lightblue: '#89CFF0',
+                            sky: '#E5F6FF',
+                            orange: '#FF8C00',
+                            yellow: '#FFD700',
+                            red: '#FF4B4B',
+                            dark: '#2D3748',
+                            text: '#4A5568'
+                        }
+                    },
+                    animation: {
+                        'float-1': 'float 6s ease-in-out infinite',
+                        'float-2': 'float 8s ease-in-out infinite reverse',
+                        'cloud-pan': 'cloudPan 60s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        cloudPan: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '100%': { backgroundPosition: '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #E5F6FF; /* Soft sky blue */
+            color: #2D3748;
+            overflow-x: hidden;
+        }
+
+        /* Cloudy Background */
+        .cloud-bg {
+            background-image: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="clouds" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M40 70 A 20 20 0 0 1 80 70 A 30 30 0 0 1 140 70 A 20 20 0 0 1 180 70 Q 180 90 140 90 L 80 90 Q 40 90 40 70 Z" fill="rgba(255,255,255,0.4)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23clouds)"/></svg>');
+            background-size: cover;
+        }
+
+        /* Friendly 3D Button (Pixar Style) */
+        .btn-3d {
+            background: linear-gradient(180deg, #FFD700 0%, #FFB300 100%);
+            box-shadow: 0 6px 0 #D99000, 0 15px 25px rgba(255, 179, 0, 0.4);
+            border-radius: 999px;
+            color: #6B4200;
+            transition: all 0.15s ease;
+            position: relative;
+            top: 0;
+            border: 2px solid #FFF8D6;
+        }
+        
+        .btn-3d:active {
+            top: 6px;
+            box-shadow: 0 0 0 #D99000, 0 5px 10px rgba(255, 179, 0, 0.4);
+        }
+
+        /* Secondary Button */
+        .btn-3d-blue {
+            background: linear-gradient(180deg, #4FACFE 0%, #00F2FE 100%);
+            box-shadow: 0 6px 0 #0081C6, 0 15px 25px rgba(0, 148, 255, 0.3);
+            border-radius: 999px;
+            color: white;
+            transition: all 0.15s ease;
+            position: relative;
+            top: 0;
+            border: 2px solid #E5F6FF;
+        }
+
+        .btn-3d-blue:active {
+            top: 6px;
+            box-shadow: 0 0 0 #0081C6, 0 5px 10px rgba(0, 148, 255, 0.3);
+        }
+
+        /* 3D Cards */
+        .pixar-card {
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 15px 35px rgba(0, 148, 255, 0.1), inset 0 4px 0 rgba(255,255,255,1);
+            border: 2px solid rgba(0, 148, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .pixar-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 45px rgba(0, 148, 255, 0.15), inset 0 4px 0 rgba(255,255,255,1);
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #E5F6FF; }
+        ::-webkit-scrollbar-thumb { background: #89CFF0; border-radius: 10px; border: 3px solid #E5F6FF; }
+        ::-webkit-scrollbar-thumb:hover { background: #0094FF; }
+
+        /* Character Photo Frame */
+        .photo-frame {
+            border-radius: 40px;
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.15),
+                inset 0 0 0 8px white,
+                inset 0 0 0 12px rgba(0, 148, 255, 0.2);
+            transform: rotate(2deg);
+            transition: transform 0.4s ease;
+        }
+        .photo-frame:hover {
+            transform: rotate(-1deg) scale(1.02);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pixar-yellow selection:text-pixar-dark relative">
+
+    <!-- Cloud Background Animation -->
+    <div class="fixed inset-0 z-[-1] cloud-bg animate-cloud-pan opacity-50"></div>
+    <!-- Soft Gradient Overlay -->
+    <div class="fixed inset-0 z-[-1] bg-gradient-to-b from-transparent via-pixar-sky/50 to-white"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 px-4 py-4" id="navbar">
+        <div class="container mx-auto max-w-6xl relative">
+            <div class="bg-white/80 backdrop-blur-xl rounded-full px-6 py-3 flex justify-between items-center shadow-lg border border-white">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-pixar-blue flex items-center justify-center text-white font-display font-bold shadow-inner">ПГ</div>
+                    <span class="font-display font-bold text-lg text-pixar-dark hidden sm:inline-block">Lab Павел Галкин</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex gap-6 font-bold text-pixar-text">
+                    <a href="#about" class="hover:text-pixar-blue transition-colors">Обо мне</a>
+                    <a href="#courses" class="hover:text-pixar-orange transition-colors">Интенсивы & Курсы</a>
+                    <a href="#projects" class="hover:text-pixar-blue transition-colors">Проекты</a>
+                </div>
+                
+                <a href="https://t.me/pavel_galkin_lab" target="_blank" class="hidden md:inline-flex px-5 py-2 rounded-full bg-pixar-sky text-pixar-blue font-bold hover:bg-pixar-blue hover:text-white transition-colors border-2 border-transparent hover:border-pixar-lightblue">
+                    В Telegram 🚀
+                </a>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-btn" class="md:hidden text-pixar-dark focus:outline-none p-2 rounded-full hover:bg-pixar-sky transition-colors">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border-2 border-white p-6 flex-col gap-6 text-center transform transition-all origin-top">
+                <a href="#about" class="mobile-link font-display font-bold text-xl text-pixar-dark hover:text-pixar-blue">Обо мне</a>
+                <a href="#courses" class="mobile-link font-display font-bold text-xl text-pixar-orange hover:text-pixar-blue">Интенсивы & Курсы</a>
+                <a href="#projects" class="mobile-link font-display font-bold text-xl text-pixar-dark hover:text-pixar-blue">Проекты</a>
+                <div class="h-px w-full bg-gray-100 my-2"></div>
+                <a href="https://t.me/pavel_galkin_lab" target="_blank" class="mobile-link py-4 rounded-full bg-pixar-sky text-pixar-blue font-bold border-2 border-pixar-lightblue text-lg">
+                    Перейти в Telegram 🚀
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center pt-24 pb-12 relative">
+        <div class="container mx-auto px-6 max-w-6xl relative z-10">
+            <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Text Content -->
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm border border-pixar-sky font-bold text-pixar-orange mb-6 animate-bounce">
+                        🎓 Автор образовательных программ
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6 text-pixar-dark">
+                        Создаю <span class="text-pixar-blue">AI-миры</span> <br>
+                        и учу этому других.
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-pixar-text mb-8 font-medium leading-relaxed">
+                        Привет! Я Павел Галкин. Архитектор AI-систем и экспериментатор. Я строю цифровые экосистемы и провожу <b>мощные интенсивы и курсы</b> для тех, кто хочет освоить ИИ по-настоящему.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start font-display text-lg">
+                        <a href="#courses" class="btn-3d px-8 py-4 flex items-center justify-center gap-2 text-center font-bold">
+                            Смотреть курсы 📚
+                        </a>
+                        <a href="https://t.me/pavel_galkin_lab" target="_blank" class="btn-3d-blue px-8 py-4 flex items-center justify-center gap-2 text-center font-bold">
+                            Связаться в Telegram 💬
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Character Photo (Uploaded Image) -->
+                <div class="lg:w-1/2 relative flex justify-center lg:justify-end animate-float-1">
+                    <!-- Decorative background elements -->
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-pixar-yellow/30 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-pixar-blue/30 rounded-full blur-2xl"></div>
+                    
+                    <!-- Main Photo -->
+                    <div class="relative w-72 h-72 md:w-96 md:h-96 z-10 mx-auto lg:mx-0">
+                        <img 
+                            src="./generated_image_98e90ebc-119e-448a-87f7-f02424e49107.jpg" 
+                            alt="Павел Галкин" 
+                            class="w-full h-full object-cover photo-frame"
+                        >
+                        
+                        <!-- Floating Badges -->
+                        <div class="absolute -bottom-6 -left-6 bg-white px-4 py-2 rounded-2xl shadow-xl border-2 border-gray-100 font-display font-bold text-pixar-dark flex items-center gap-2 transform -rotate-6 animate-float-2">
+                            🎓 AI Ментор
+                        </div>
+                        <div class="absolute top-10 -right-8 bg-white px-4 py-2 rounded-2xl shadow-xl border-2 border-gray-100 font-display font-bold text-pixar-orange flex items-center gap-2 transform rotate-6 animate-float-1" style="animation-delay: 1s;">
+                            ⚡ Архитектор
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTENSIVES & COURSES (Main Focus) -->
+    <section id="courses" class="py-20 relative z-10">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-pixar-dark mb-4">🚀 Обучение и Интенсивы</h2>
+                <p class="text-xl text-pixar-text font-medium max-w-2xl mx-auto">
+                    Я не просто использую ИИ, я учу создавать из него работающие системы. Практика, лабораторный подход и реальные результаты.
+                </p>
+            </div>
+
+            <!-- Big Course Card -->
+            <div class="pixar-card p-8 md:p-12 bg-gradient-to-br from-white to-pixar-sky mb-8">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="md:w-2/3">
+                        <div class="inline-block px-3 py-1 bg-pixar-red text-white font-bold rounded-full text-sm mb-4 transform -rotate-2">
+                            Главный фокус
+                        </div>
+                        <h3 class="text-3xl font-display font-bold text-pixar-dark mb-4">Бизнес-человек с ИИ</h3>
+                        <p class="text-lg text-pixar-text mb-6">
+                            Мой авторский интенсив и формат обучения. Мы не просто пишем промпты, мы учимся мыслить как архитекторы цифровых экосистем. От основ нейросетей до создания автономных AI-агентов и внедрения в реальный бизнес.
+                        </p>
+                        <ul class="space-y-3 font-bold text-pixar-dark mb-8">
+                            <li class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-pixar-yellow flex items-center justify-center text-white">✓</div>
+                                Практические мастер-классы в прямом эфире
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-pixar-yellow flex items-center justify-center text-white">✓</div>
+                                Создание контент-лабораторий (n8n, Gemini, AI Studio)
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-pixar-yellow flex items-center justify-center text-white">✓</div>
+                                Эволюционные стратегии ИИ для роста
+                            </li>
+                        </ul>
+                        <a href="https://t.me/pavel_galkin_lab" target="_blank" class="btn-3d px-8 py-3 inline-flex items-center gap-2 font-display text-lg font-bold">
+                            Узнать расписание 📅
+                        </a>
+                    </div>
+                    <div class="md:w-1/3 flex justify-center">
+                        <!-- Illustration Placeholder (Emoji Art) -->
+                        <div class="w-64 h-64 bg-white rounded-full shadow-[0_20px_40px_rgba(0,0,0,0.1)] flex items-center justify-center text-8xl transform rotate-6 border-8 border-pixar-sky">
+                            🎓🤖
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smaller Course features -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="pixar-card p-6 text-center">
+                    <div class="text-5xl mb-4">🧪</div>
+                    <h4 class="font-display font-bold text-xl mb-2">Lab-подход</h4>
+                    <p class="text-pixar-text">Обучение через эксперименты. Мы тестируем гипотезы прямо на занятиях.</p>
+                </div>
+                <div class="pixar-card p-6 text-center">
+                    <div class="text-5xl mb-4">⚙️</div>
+                    <h4 class="font-display font-bold text-xl mb-2">Автоматизация</h4>
+                    <p class="text-pixar-text">Настраиваем системы публикаций, связки n8n + AI APIs и Telegram ботов.</p>
+                </div>
+                <div class="pixar-card p-6 text-center">
+                    <div class="text-5xl mb-4">🌟</div>
+                    <h4 class="font-display font-bold text-xl mb-2">Pixar Треугольник</h4>
+                    <p class="text-pixar-text">Методология "Сценарист, Режиссер, Продюсер" для генерации контента агентами.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Character Storyboard (Profile) -->
+    <section id="about" class="py-20 bg-white relative">
+        <!-- Fun top border -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-[calc(100%+1.3px)] h-[40px]">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#E5F6FF"></path>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 max-w-6xl mt-10">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/3">
+                    <h2 class="text-4xl font-display font-bold text-pixar-dark mb-4">Моя Роль в Истории</h2>
+                    <p class="text-lg text-pixar-text mb-6">
+                        В мире технологий я не просто зритель. Я — Архитектор. Мой профиль — это лаборатория, где рождаются новые цифровые организмы.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-pixar-sky border border-pixar-lightblue">
+                            <div class="text-3xl">🏗️</div>
+                            <div class="font-bold text-pixar-dark">Product Architect</div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-orange-50 border border-orange-200">
+                            <div class="text-3xl">🔬</div>
+                            <div class="font-bold text-pixar-dark">AI-Экспериментатор</div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-blue-50 border border-blue-200">
+                            <div class="text-3xl">📸</div>
+                            <div class="font-bold text-pixar-dark">Креативный Визионер</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-2/3 w-full">
+                    <!-- Script/Storyboard Card -->
+                    <div class="pixar-card p-8 bg-[#FFFDF0] border-2 border-yellow-200 shadow-[10px_10px_0_rgba(255,215,0,0.2)] transform rotate-1">
+                        <div class="flex justify-between items-center border-b-2 border-dashed border-yellow-300 pb-4 mb-4">
+                            <span class="font-display font-bold text-orange-600 text-xl">Досье Персонажа (LLM Prompt)</span>
+                            <span class="text-yellow-500 font-bold">СЦЕНА 1</span>
+                        </div>
+                        <div class="font-mono text-gray-700 space-y-3 text-sm leading-relaxed max-h-[300px] overflow-y-auto pr-4">
+                            <p><b class="text-pixar-blue">Имя:</b> Павел Галкин</p>
+                            <p><b class="text-pixar-blue">Класс:</b> Experimental Systems Founder</p>
+                            <p><b class="text-pixar-blue">Суперсила:</b> Соединять воображение и инженерное мышление. Видеть системы там, где другие видят инструменты.</p>
+                            <div class="p-3 bg-white rounded-xl border border-yellow-200 my-2">
+                                <b class="text-pixar-orange">Инструкция для AI:</b> "Общаясь с Павлом, предлагай системы вместо простых решений. Мысли экосистемами. Фокусируйся на практическом внедрении и экспериментах."
+                            </div>
+                            <p><b class="text-pixar-blue">Философия:</b> Системы эволюционируют. Одиночные продукты вымирают. ИИ — это соавтор и партнер по лаборатории.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects & Ecosystem -->
+    <section id="projects" class="py-20 relative bg-pixar-sky">
+         <!-- Bottom wave from previous section -->
+         <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0] transform rotate-180">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-[calc(100%+1.3px)] h-[40px]">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#ffffff"></path>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 max-w-6xl pt-10">
+            <h2 class="text-4xl font-display font-bold text-center text-pixar-dark mb-12">Мои Миры и Проекты 🌍</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Lab TG -->
+                <div class="pixar-card p-6 bg-white flex flex-col items-center text-center group">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center text-4xl mb-4 group-hover:scale-110 transition-transform">⚗️</div>
+                    <h3 class="font-display font-bold text-xl mb-2">Telegram Lab</h3>
+                    <p class="text-pixar-text text-sm mb-4 flex-grow">Лаборатория AI-экспериментов. Центр моей цифровой идентичности, где рождаются генеративные медиа и идеи.</p>
+                    <a href="https://t.me/pavel_galkin_lab" target="_blank" class="text-pixar-blue font-bold hover:text-pixar-orange transition-colors">Войти в лабу →</a>
+                </div>
+
+                <!-- Evolutionary AI -->
+                <div class="pixar-card p-6 bg-white flex flex-col items-center text-center group">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-4xl mb-4 group-hover:scale-110 transition-transform">🧬</div>
+                    <h3 class="font-display font-bold text-xl mb-2">Evolutionary AI</h3>
+                    <p class="text-pixar-text text-sm mb-4 flex-grow">Живой ИИ. Концепция цифровых клеток, которые мутируют и конкурируют за внимание в соцсетях.</p>
+                    <span class="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-xs font-bold">R&D Концепт</span>
+                </div>
+
+                <!-- Live Commerce -->
+                <div class="pixar-card p-6 bg-white flex flex-col items-center text-center group">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center text-4xl mb-4 group-hover:scale-110 transition-transform">🛍️</div>
+                    <h3 class="font-display font-bold text-xl mb-2">Live Commerce 3.0</h3>
+                    <p class="text-pixar-text text-sm mb-4 flex-grow">TikTok + Маркетплейс. Динамические цены, лайв-комнаты и геймификация покупок будущего.</p>
+                    <span class="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-xs font-bold">Архитектура</span>
+                </div>
+
+                 <!-- Creative / Book -->
+                 <div class="pixar-card p-6 bg-white flex flex-col items-center text-center group md:col-span-2 lg:col-span-1">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center text-4xl mb-4 group-hover:scale-110 transition-transform">📖</div>
+                    <h3 class="font-display font-bold text-xl mb-2">Книга Мертвых</h3>
+                    <p class="text-pixar-text text-sm mb-4 flex-grow">Креативный писательский проект. Темный фэнтези мир со сложной иерархией и глубоким лором.</p>
+                    <span class="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-xs font-bold">В разработке</span>
+                </div>
+
+                <!-- Photography -->
+                <div class="pixar-card p-6 bg-white flex flex-col items-center text-center group md:col-span-2">
+                    <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center text-4xl mb-4 group-hover:scale-110 transition-transform">📷</div>
+                    <h3 class="font-display font-bold text-xl mb-2">Фотография & Креатив</h3>
+                    <p class="text-pixar-text text-sm mb-4">
+                        Мой фундамент. Семейная и детская фотография научила меня видеть эмоции и строить кадр. Теперь я переношу эти принципы в генерацию AI-медиа.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <section class="py-24 relative bg-white overflow-hidden">
+        <!-- Sun/Glow effect -->
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-yellow-300/20 rounded-full blur-[100px]"></div>
+
+        <div class="container mx-auto px-6 text-center relative z-10 max-w-4xl">
+            <h2 class="text-5xl font-display font-bold mb-6 text-pixar-dark">Готов создать что-то невероятное?</h2>
+            <p class="text-xl text-pixar-text mb-12">
+                Записывайся на курсы, приходи на интенсивы или давай обсудим партнерство в моей Telegram-лаборатории!
+            </p>
+            
+            <a href="https://t.me/pavel_galkin_lab" target="_blank" class="btn-3d text-2xl px-12 py-6 inline-flex items-center gap-4 font-display font-bold animate-bounce hover:animate-none">
+                Связаться со мной в Telegram
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.888-.662 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+            
+            <div class="mt-20 flex justify-center items-center gap-4 text-gray-400 font-bold font-display">
+                <span class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-xl">✨</span>
+                <p>© 2026 Pavel Galkin. Сделано с любовью и нейросетями.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile Menu Logic
+        const mobileBtn = document.getElementById('mobile-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        // Toggle menu
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Close menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.querySelector('div').classList.add('shadow-xl', 'bg-white/95');
+                nav.querySelector('div').classList.remove('bg-white/80');
+            } else {
+                nav.querySelector('div').classList.remove('shadow-xl', 'bg-white/95');
+                nav.querySelector('div').classList.add('bg-white/80');
+            }
+        });
+    </script>
+</body>
+</html>
